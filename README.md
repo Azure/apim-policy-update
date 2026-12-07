@@ -137,6 +137,21 @@ npm install
 npm run all
 ```
 
+CI uses Prettier for formatting and ESLint for JavaScript and TypeScript
+linting. The additional Biome checks are disabled in Super-Linter to avoid
+conflicting rules. Super-Linter still runs its security checks, including Zizmor
+and Trivy. Generated files in `dist/` are excluded from linting and checked
+separately for build consistency.
+
+Read-only workflows do not persist checkout credentials. The manual
+license-update workflow retains them for its authenticated push and has a scoped
+Zizmor exception because it uploads no artifacts. Dependabot waits seven days
+before routine dependency updates.
+
+The action remains on Node.js 20 with the existing Azure SDK. A `uuid` override
+scoped to MSAL selects a patched dependency with CommonJS support without
+upgrading the authentication SDK.
+
 ### Run action locally
 
 To try a real end-to-end update from your machine, prepare these first:
